@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>To My Rumah ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fff0f3, #f8dce5, #ffe9ef);
+    font-family: Georgia, serif;
+    color: #762b46;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 700px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 35px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 {
+    font-size: 27px;
+    margin-bottom: 15px;
+    color: #963d5d;
+    opacity: 0;
+    animation: fadeIn 1.5s forwards;
+}
+
+.heart-area {
+    width: min(88vw, 390px);
+    position: relative;
+    margin: 10px auto;
+    transition: width 1s ease;
+}
+
+.heart-svg {
+    width: 100%;
+    display: block;
+    overflow: visible;
+}
+
+.heart-piece {
+    fill: #e88da8;
+    stroke: #fff0f3;
+    stroke-width: 1.5;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.heart-piece.assemble {
+    opacity: 1;
+    animation: assemble 1.3s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+@keyframes assemble {
+    from {
+        transform: translate(var(--x), var(--y))
+                   rotate(var(--rotation)) scale(.5);
+        opacity: 0;
+    }
+    to {
+        transform: translate(0,0) rotate(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.heart-piece.scatter {
+    opacity: 1;
+    animation: scatter 1.3s ease-in forwards;
+}
+
+@keyframes scatter {
+    from {
+        transform: translate(0,0) rotate(0) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: translate(var(--x), var(--y))
+                   rotate(var(--rotation)) scale(.5);
+        opacity: 0;
+    }
+}
+
+.heart-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: 7%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.5s ease;
+}
+
+.heart-content.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.heart-content h2 {
+    font-size: clamp(27px, 7vw, 42px);
+    color: white;
+    text-shadow: 1px 2px 5px #a74365;
+    margin-bottom: 12px;
+}
+
+.heart-content p {
+    color: white;
+    font-size: 14px;
+    margin-bottom: 18px;
+    padding: 0 25px;
+    text-shadow: 1px 1px 3px #a74365;
+}
+
+button {
+    border: 1px solid white;
+    border-radius: 30px;
+    padding: 12px 22px;
+    background: #fff4f7;
+    color: #9a3c5c;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px #8d345344;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+    background: white;
+}
+
+.poem {
+    display: none;
+    max-width: 560px;
+    width: 100%;
+    margin: 25px auto 10px;
+    padding: 30px 23px;
+    background: #fff9fa;
+    border: 1px solid #edc1ce;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px #9b456322;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.poem.show {
+    display: block;
+    animation: poemAppear 1.8s ease forwards;
+}
+
+.poem h2 {
+    color: #a33e60;
+    margin-bottom: 22px;
+    font-size: 26px;
+}
+
+.poem p {
+    margin-bottom: 20px;
+}
+
+.signature {
+    margin-top: 30px;
+    color: #a33e60;
+    font-style: italic;
+    font-size: 17px;
+}
+
+.close-button {
+    margin-top: 22px;
+    background: #a94c6b;
+    color: white;
+    border: none;
+}
+
+.small-note {
+    font-size: 13px;
+    color: #a75b74;
+    margin-top: 12px;
+}
+
+@keyframes poemAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 20px 12px;
+    }
+
+    .poem {
+        font-size: 15px;
+        padding: 22px 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>A little piece of my heart...</h1>
+
+    <div class="heart-area" id="heartArea">
+
+        <svg class="heart-svg" viewBox="0 0 300 280">
+
+            <defs>
+                <clipPath id="heartClip" clipPathUnits="userSpaceOnUse">
+                    <path d="
+                    M150 260
+                    C125 235 10 155 10 85
+                    C10 10 105 -15 150 65
+                    C195 -15 290 10 290 85
+                    C290 155 175 235 150 260Z"/>
+                </clipPath>
+            </defs>
+
+            <g clip-path="url(#heartClip)" id="heartPieces">
+
+                <rect class="heart-piece" x="0" y="0" width="75" height="70"
+                    style="--x:-180px;--y:-130px;--rotation:-35deg"/>
+
+                <rect class="heart-piece" x="75" y="0" width="75" height="70"
+                    style="--x:0px;--y:-180px;--rotation:30deg"/>
+
+                <rect class="heart-piece" x="150" y="0" width="75" height="70"
+                    style="--x:160px;--y:-130px;--rotation:45deg"/>
+
+                <rect class="heart-piece" x="225" y="0" width="75" height="70"
+                    style="--x:200px;--y:-100px;--rotation:-30deg"/>
+
+                <rect class="heart-piece" x="0" y="70" width="75" height="70"
+                    style="--x:-190px;--y:0px;--rotation:30deg"/>
+
+                <rect class="heart-piece" x="75" y="70" width="75" height="70"
+                    style="--x:-100px;--y:160px;--rotation:-25deg"/>
+
+                <rect class="heart-piece" x="150" y="70" width="75" height="70"
+                    style="--x:110px;--y:150px;--rotation:25deg"/>
+
+                <rect class="heart-piece" x="225" y="70" width="75" height="70"
+                    style="--x:200px;--y:20px;--rotation:-40deg"/>
+
+                <rect class="heart-piece" x="0" y="140" width="75" height="70"
+                    style="--x:-170px;--y:120px;--rotation:35deg"/>
+
+                <rect class="heart-piece" x="75" y="140" width="75" height="70"
+                    style="--x:-100px;--y:190px;--rotation:-30deg"/>
+
+                <rect class="heart-piece" x="150" y="140" width="75" height="70"
+                    style="--x:100px;--y:190px;--rotation:30deg"/>
+
+                <rect class="heart-piece" x="225" y="140" width="75" height="70"
+                    style="--x:190px;--y:130px;--rotation:-35deg"/>
+
+                <rect class="heart-piece" x="0" y="210" width="75" height="70"
+                    style="--x:-150px;--y:200px;--rotation:30deg"/>
+
+                <rect class="heart-piece" x="75" y="210" width="75" height="70"
+                    style="--x:-80px;--y:200px;--rotation:-25deg"/>
+
+                <rect class="heart-piece" x="150" y="210" width="75" height="70"
+                    style="--x:80px;--y:200px;--rotation:25deg"/>
+
+                <rect class="heart-piece" x="225" y="210" width="75" height="70"
+                    style="--x:150px;--y:200px;--rotation:-30deg"/>
+
+            </g>
+        </svg>
+
+        <div class="heart-content" id="heartContent">
+            <h2>To My Rumah ❤️</h2>
+
+            <p>
+                There is something my heart wants you to read...
+            </p>
+
+            <button onclick="openHeart()">
+                Open My Heart ❤️
+            </button>
+        </div>
+
+    </div>
+
+    <div class="poem" id="poem">
+
+        <h2>Until I See You Again ❤️</h2>
+
+        <p>
+            Sometimes I wish distance had a heart,
+            so it could understand how much it hurts
+            to keep two people who miss each other apart.
+        </p>
+
+        <p>
+            I miss you in ways I cannot always explain.
+            I miss your voice, your smile, your laughter,
+            and the little things that make you,
+            simply you.
+        </p>
+
+        <p>
+            I miss the comfort of knowing you're close,
+            the warmth of your arms around me,
+            and those moments when nothing else matters
+            because I have you right beside me.
+        </p>
+
+        <p>
+            There are days when I wish I could just
+            close the distance, appear wherever you are,
+            and hold you without having to count
+            the days until we meet again.
+        </p>
+
+        <p>
+            Sometimes I imagine you next to me,
+            talking, laughing, looking into my eyes.
+            And for a little while, the distance
+            doesn't feel so big.
+        </p>
+
+        <p>
+            I miss our little moments,
+            the conversations, the closeness,
+            and even the things that might seem ordinary
+            to everyone else.
+        </p>
+
+        <p>
+            If I could choose one place to be right now,
+            it would be wherever you are.
+            Because no matter how beautiful a place is,
+            it would always feel more special
+            with you in it.
+        </p>
+
+        <p>
+            Until I can see you again,
+            until I can hold you again,
+            please remember that you are missed,
+            you are wanted, and you are loved.
+        </p>
+
+        <p>
+            Distance may keep us apart for now,
+            but it cannot change what you mean to me.
+            I am looking forward to the next hug,
+            the next smile, and the next moment
+            when I won't have to miss you from afar.
+        </p>
+
+        <p class="signature">
+            If I could choose one place to be right now,
+            it would be wherever you are…<br><br>
+
+            I miss you more than these words can ever say.<br>
+            Until our next hug, keep my heart close.<br><br>
+
+            From your beloved gal,<br>
+            <strong>MAHORO ❤️</strong>
+        </p>
+
+        <button class="close-button" onclick="closeHeart()">
+            Close My Heart ❤️
+        </button>
+
+    </div>
+
+    <div class="small-note" id="note">
+        Made with love, just for you.
+    </div>
+
+</div>
+
+<script>
+const pieces = document.querySelectorAll(".heart-piece");
+const heartContent = document.getElementById("heartContent");
+const poem = document.getElementById("poem");
+const heartArea = document.getElementById("heartArea");
+const note = document.getElementById("note");
+
+let isClosing = false;
+
+function formHeart() {
+    pieces.forEach((piece, index) => {
+        setTimeout(() => {
+            piece.classList.add("assemble");
+        }, 500 + index * 220);
+    });
+
+    setTimeout(() => {
+        heartContent.classList.add("show");
+    }, 500 + pieces.length * 220 + 700);
+}
+
+function openHeart() {
+    if (isClosing) return;
+
+    poem.classList.add("show");
+    note.style.display = "none";
+
+    poem.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function closeHeart() {
+    if (isClosing) return;
+
+    isClosing = true;
+
+    poem.classList.remove("show");
+    heartContent.classList.remove("show");
+    heartArea.style.width = "min(88vw, 390px)";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    setTimeout(() => {
+        pieces.forEach(piece => {
+            piece.classList.remove("assemble");
+            piece.classList.add("scatter");
+        });
+    }, 600);
+
+    setTimeout(() => {
+        pieces.forEach(piece => {
+            piece.classList.remove("scatter");
+        });
+
+        note.style.display = "block";
+        isClosing = false;
+
+        formHeart();
+    }, 2300);
+}
+
+formHeart();
+</script>
+
+</body>
+</html>
